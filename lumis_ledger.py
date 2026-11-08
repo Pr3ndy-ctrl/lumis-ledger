@@ -10,8 +10,8 @@ measured figure.
 It also carries the one thing a normal system monitor does not: a LUMIS
 estimator. Give it a layer size and it prints what that linear layer would cost
 on a LUMIS Rev 1 photonic node, as a labelled pre-silicon design target, beside
-a rough digital figure. Those numbers are reproducible with the free SDK:
-pip install axiom-lumis.
+a rough digital figure. Those numbers are reproducible for free with the open core:
+pip install lumis-nano.
 
 This tool is READ ONLY. It changes nothing on your system and needs no elevated
 privileges. MIT licensed. https://github.com/Pr3ndy-ctrl/lumis-ledger
@@ -25,8 +25,8 @@ import time
 
 import psutil
 
-__version__ = "0.1.0"
-SDK_URL = "pip install axiom-lumis"
+__version__ = "0.1.1"
+REPRO_URL = "pip install lumis-nano"
 
 # --- LUMIS Rev 1 design-target constants (identical to the lumis-nano ledger) ---
 # EO phase shifters hold a voltage, not a current, so static hold is tiny.
@@ -190,7 +190,7 @@ def render(console, s: dict) -> None:
     console.print(
         f"[dim]read only, nothing on your system was changed.  "
         f"compare against a photonic node:[/] [bold]lumis-ledger estimate --size 64[/]  "
-        f"[dim]·  {SDK_URL}[/]"
+        f"[dim]·  {REPRO_URL}[/]"
     )
 
 
@@ -211,7 +211,7 @@ def render_estimate(console, e: dict) -> None:
     g.add_row("")
     g.add_row("[dim]The arithmetic is free on a photonic mesh; light does the multiply.[/]")
     g.add_row("[dim]The node is not: it draws a fixed floor whatever the rate. All figures[/]")
-    g.add_row(f"[dim]are Rev 1 design targets for an unfabricated chip. Reproduce them: {SDK_URL}[/]")
+    g.add_row(f"[dim]are Rev 1 design targets for an unfabricated chip. Reproduce them: {REPRO_URL}[/]")
     console.print(Panel(g, box=box.ROUNDED, border_style="#394150", padding=(1, 2)))
 
 

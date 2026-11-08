@@ -59,13 +59,14 @@ A 64x64 linear layer on a photonic node        (LUMIS Rev 1 design targets)
 ```
 
 Every hardware figure is a **design target for a chip that is not yet
-fabricated**, and every one is reproducible with the free SDK:
+fabricated**, and every one is reproducible for free with the open core:
 
 ```
-pip install axiom-lumis
+pip install lumis-nano
 ```
 
-The SDK is the real compiler (analytic Clements decomposition, machine-precision
+`lumis-nano` is the free, open core and carries the same energy ledger these
+numbers come from. The full compiler is the commercial SDK, `axiom-lumis` (analytic Clements decomposition, machine-precision
 reconstruction, admission against the 8 W node envelope). This tool is just a
 friendly window onto its energy model, on hardware you already own.
 
