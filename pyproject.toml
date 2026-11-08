@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lumis-ledger"
+version = "0.1.0"
+description = "An honest, read-only power ledger for your machine, from Axiom Photonics."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Axiom Photonics Ltd" }]
+keywords = ["power", "energy", "monitor", "photonics", "lumis", "cli"]
+dependencies = ["psutil>=5.9", "rich>=13.0"]
+
+[project.urls]
+Homepage = "https://github.com/Pr3ndy-ctrl/lumis-ledger"
+SDK = "https://pypi.org/project/axiom-lumis/"
+
+[project.scripts]
+lumis-ledger = "lumis_ledger:main"
+
+[tool.setuptools]
+py-modules = ["lumis_ledger"]
