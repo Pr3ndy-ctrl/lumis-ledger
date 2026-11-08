@@ -52,7 +52,7 @@ comparison against a digital machine is not a flat "we win", it is a breakeven:
 
 ```
 A 64x64 linear layer on a photonic node        (LUMIS Rev 1 design targets)
-  MZIs in the mesh      2016
+  MZIs in the mesh      4032
   DIGITAL  @ 1e9/s      18.842 W   (scales with the rate)
   PHOTONIC floor         7.000 W   (flat vs the rate)
   BREAKEVEN             3.72e8 matvec/s   -> above it the photonic node wins

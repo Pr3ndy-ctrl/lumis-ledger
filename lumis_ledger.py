@@ -25,14 +25,14 @@ import time
 
 import psutil
 
-__version__ = "0.1.1"
+__version__ = "0.1.2"
 REPRO_URL = "pip install lumis-nano"
 
 # --- LUMIS Rev 1 design-target constants (identical to the lumis-nano ledger) ---
 # EO phase shifters hold a voltage, not a current, so static hold is tiny.
 # Every figure here is a design target for a chip that is not yet fabricated.
 P_DRIVE_LASER = 6.8            # W, modulator drivers + laser coupling floor per node
-HOLD_PER_MZI = 0.2 / 2016     # W, EO static hold per MZI (<0.2 W across a full mesh)
+HOLD_PER_MZI = 0.2 / 4032     # W, EO static hold per MZI (<0.2 W total across the full node, 4032 MZIs at N=64)
 E_MAC_DIGITAL = 4.6e-12       # J per fp32 multiply-accumulate (45 nm, Horowitz 2014)
 
 
@@ -113,7 +113,7 @@ def sample(interval: float = 0.6) -> dict:
 def lumis_estimate(n: int, rate_hz: float = 1e9) -> dict:
     """What an n-mode linear layer costs on a LUMIS Rev 1 node (design targets)."""
     macs = n * n
-    mzis = n * (n - 1) // 2
+    mzis = n * (n - 1)                                  # full layer: two unitary meshes (U + Vt)
     p_static = P_DRIVE_LASER + mzis * HOLD_PER_MZI      # flat vs rate
     p_digital = macs * E_MAC_DIGITAL * rate_hz          # scales with rate
     breakeven = p_static / (macs * E_MAC_DIGITAL)       # matvec/s where they cross
@@ -204,7 +204,7 @@ def render_estimate(console, e: dict) -> None:
     g.add_row("[dim]AXIOM LEDGER · LUMIS Rev 1 design targets[/]")
     g.add_row(f"[bold]A {e['n']}x{e['n']} linear layer on a photonic node[/]")
     g.add_row("")
-    g.add_row(f"MZIs in the mesh      [bold]{e['mzis']}[/]   [dim](N(N-1)/2)[/]")
+    g.add_row(f"MZIs in the mesh      [bold]{e['mzis']}[/]   [dim](N(N-1), U + Vt meshes)[/]")
     g.add_row(f"DIGITAL  @ {e['rate_hz']:.0e}/s  [bold]{e['p_digital']:.3f} W[/]   [dim]{e['macs']} MACs x 4.6 pJ x rate, scales with rate[/]")
     g.add_row(f"PHOTONIC floor        [bold]{e['p_static']:.3f} W[/]   [dim]6.8 W drivers+laser + EO hold, flat vs rate[/]")
     g.add_row(f"BREAKEVEN             [bold]{e['breakeven']:.2e} matvec/s[/]   [dim]at {e['rate_hz']:.0e}/s: {verdict}[/]")

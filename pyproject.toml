@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "lumis-ledger"
-version = "0.1.1"
+version = "0.1.2"
 description = "An honest, read-only power ledger for your machine, from Axiom Photonics."
 readme = "README.md"
 requires-python = ">=3.9"
