@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "lumis-ledger"
-version = "0.1.2"
+version = "0.2.0"
 description = "An honest, read-only power ledger for your machine, from Axiom Photonics."
 readme = "README.md"
 requires-python = ">=3.9"
@@ -12,6 +12,13 @@ license = { text = "MIT" }
 authors = [{ name = "Axiom Photonics Ltd" }]
 keywords = ["power", "energy", "monitor", "photonics", "lumis", "cli"]
 dependencies = ["psutil>=5.9", "rich>=13.0"]
+
+[project.optional-dependencies]
+# The baseline workloads also need PyTorch with CUDA, which GPU cloud images
+# (Lambda Stack included) already carry. It is not listed here so pip does not
+# replace a working CUDA build.
+gpu = ["nvidia-ml-py>=12"]
+test = ["pytest>=7"]
 
 [project.urls]
 Homepage = "https://github.com/Pr3ndy-ctrl/lumis-ledger"
@@ -21,4 +28,4 @@ SDK = "https://pypi.org/project/axiom-lumis/"
 lumis-ledger = "lumis_ledger:main"
 
 [tool.setuptools]
-py-modules = ["lumis_ledger"]
+py-modules = ["lumis_ledger", "lumis_baseline"]

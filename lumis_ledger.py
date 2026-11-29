@@ -25,7 +25,7 @@ import time
 
 import psutil
 
-__version__ = "0.1.2"
+__version__ = "0.2.0"
 REPRO_URL = "pip install lumis-nano"
 
 # --- LUMIS Rev 1 design-target constants (identical to the lumis-nano ledger) ---
@@ -217,7 +217,12 @@ def render_estimate(console, e: dict) -> None:
 
 # ---------------------------------------------------------------------------- main
 def main(argv=None) -> int:
+    import sys
     from rich.console import Console
+    args = sys.argv[1:] if argv is None else list(argv)
+    if args[:1] == ["baseline"]:
+        import lumis_baseline
+        return lumis_baseline.main(args[1:], tool_version=__version__)
     ap = argparse.ArgumentParser(
         prog="lumis-ledger",
         description="An honest, read-only power ledger for your machine, from Axiom Photonics.")
@@ -226,11 +231,12 @@ def main(argv=None) -> int:
     ap.add_argument("--interval", type=float, default=2.0, help="watch refresh seconds (default 2)")
     ap.add_argument("--version", action="version", version=f"lumis-ledger {__version__}")
 
+    sub.add_parser("baseline", help="measure GPU energy per operation (see: lumis-ledger baseline --help)")
     est = sub.add_parser("estimate", help="what a linear layer costs on a LUMIS photonic node")
     est.add_argument("--size", type=int, default=64, help="mesh size N (2..?), default 64")
     est.add_argument("--rate", type=float, default=1e9, help="matrix-vector ops per second, default 1e9")
 
-    a = ap.parse_args(argv)
+    a = ap.parse_args(args)
     console = Console()
 
     if a.cmd == "estimate":
